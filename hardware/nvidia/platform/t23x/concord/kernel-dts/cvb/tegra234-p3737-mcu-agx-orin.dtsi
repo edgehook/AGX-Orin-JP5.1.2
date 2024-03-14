@@ -1,0 +1,13 @@
+/ {
+	i2c@3190000 {
+			i2cmcu@58 {
+				compatible = "st,stm32l412";
+				reg = <0x58>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				skip_mux_detect = "yes";
+				vcc-supply = <&p3737_vdd_1v8_sys>;
+				vcc-pullup-supply = <&battery_reg>;
+				};
+		};
+};
