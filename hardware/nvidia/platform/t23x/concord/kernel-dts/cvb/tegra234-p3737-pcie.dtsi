@@ -15,6 +15,14 @@
 
 / {
 
+	/* C1 x1 */
+        pcie@14100000 {
+                status = "okay";
+
+                phys = <&p2u_hsio_3>;
+                phy-names = "p2u-0";
+        };
+
 	/* C5 x8 */
 	pcie@141a0000 {
 		status = "okay";
@@ -30,14 +38,6 @@
 		status = "okay";
 
 		phys = <&p2u_hsio_0>;
-		phy-names = "p2u-0";
-	};
-
-	/* C1 x1 */
-	pcie@14100000 {
-		status = "okay";
-
-		phys = <&p2u_hsio_3>;
 		phy-names = "p2u-0";
 	};
 
