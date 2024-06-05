@@ -1,0 +1,4 @@
+1. ITA560板子进入recovery模式
+
+2. 进入解压后的目录执行
+	sudo ./flash.sh jetson-agx-orin-devkit internal

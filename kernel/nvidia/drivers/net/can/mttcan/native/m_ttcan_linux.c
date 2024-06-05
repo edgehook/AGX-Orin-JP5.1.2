@@ -491,6 +491,7 @@ static int mttcan_state_change(struct net_device *dev,
 		priv->can.can_stats.bus_off++;
 
 		netif_carrier_off(dev);
+		priv->ttcan->tx_object = 0;
 
 		if (priv->can.restart_ms)
 			schedule_delayed_work(&priv->drv_restart_work,
@@ -1080,6 +1081,7 @@ static void mttcan_bus_off_restart(struct work_struct *work)
 	struct sk_buff *skb;
 	struct can_frame *cf;
 
+	priv->ttcan->tx_object = 0;
 	/* send restart message upstream */
 	skb = alloc_can_err_skb(dev, &cf);
 	if (!skb) {
@@ -1143,6 +1145,7 @@ static void mttcan_start(struct net_device *dev)
 		}
 	}
 
+	priv->ttcan->tx_object = 0;
 	ttcan_set_intrpts(priv->ttcan, 1);
 
 	if (priv->poll)
@@ -1338,6 +1341,7 @@ static int mttcan_close(struct net_device *dev)
 	napi_disable(&priv->napi);
 	mttcan_stop(priv);
 	free_irq(dev->irq, dev);
+	priv->ttcan->tx_object = 0;
 	priv->hwts_rx_en = false;
 	close_candev(dev);
 	mttcan_power_down(dev);
