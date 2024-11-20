@@ -34,7 +34,7 @@
 	#size-cells = <2>;
 
 	chosen {
-		bootargs ="console=ttyTCU0,115200";
+		//bootargs ="console=ttyTCU0,115200";
 		board-has-eeprom;
 	};
 
@@ -152,6 +152,10 @@
 		status = "okay";
 	};
 
+	serial@c280000 {
+		status = "okay";
+	};
+
         mc {
                 status = "okay";
                 /delete-property/ ranges;
@@ -186,12 +190,12 @@
 		status = "okay";
 	};
 
-	combined-uart {
+/*	combined-uart {
 		compatible = "nvidia,tegra194-tcu";
 		console-port;
 		combined-uart;
 		status = "okay";
-	};
+	};*/
 
 	pwm@c340000 {
 		status = "disabled";
