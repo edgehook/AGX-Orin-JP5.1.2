@@ -42,7 +42,7 @@
 		status = "okay";
 	};
 
-	i2c@31e0000 {
+	i2c@3160000 {
 		rt5640: rt5640.8-001c@1c {
 			compatible = "realtek,rt5640";
 			reg = <0x1c>;
@@ -63,6 +63,9 @@
 
 			status = "okay";
 		};
+	};
+
+	i2c@31e0000 {
 		pca953x_20: pca953x@20 {
                         compatible = "ti,tca9554";
                         gpio-controller;
@@ -97,14 +100,17 @@
 			"Microphone",   "CVB-RT Int Mic";
 
 		nvidia-audio-card,routing =
-			"CVB-RT Headphone Jack",     "CVB-RT HPOL",
-			"CVB-RT Headphone Jack",     "CVB-RT HPOR",
-			"CVB-RT IN1P",               "CVB-RT Mic Jack",
-			"CVB-RT IN2P",               "CVB-RT Mic Jack",
-			"CVB-RT Int Spk",            "CVB-RT SPOLP",
-			"CVB-RT Int Spk",            "CVB-RT SPORP",
-			"CVB-RT DMIC1",              "CVB-RT Int Mic",
-			"CVB-RT DMIC2",              "CVB-RT Int Mic";
+			"CVB-RT Headphone Jack",	"CVB-RT LOUTL", 
+			"CVB-RT Headphone Jack",	"CVB-RT LOUTR",
+			"CVB-RT Headphone Jack",	"CVB-RT HPOL",
+			"CVB-RT Headphone Jack",	"CVB-RT HPOR",
+			"CVB-RT IN1P",			"CVB-RT Mic Jack",
+			"CVB-RT IN2P",			"CVB-RT Mic Jack",
+			"CVB-RT Mic Jack",		"CVB-RT MICBIAS1",
+			"CVB-RT Int Spk",		"CVB-RT SPOLP",
+			"CVB-RT Int Spk",		"CVB-RT SPORP",
+			"CVB-RT DMIC1",			"CVB-RT Int Mic",
+			"CVB-RT DMIC2",			"CVB-RT Int Mic";
 
 		nvidia-audio-card,mclk-fs = <256>;
 		status = "okay";
