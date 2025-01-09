@@ -30,7 +30,7 @@
 
 	/* MGBE */
 	ethernet@6810000 {
-		status = "disabled";
+		status = "okay";
 	};
 
 	/* C7 */

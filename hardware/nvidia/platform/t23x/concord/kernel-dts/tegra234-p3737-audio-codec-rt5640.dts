@@ -28,7 +28,7 @@
 	nvidia,dtbbuildtime = __DATE__, __TIME__;
 
 	fragment@0 {
-		target-path = "/i2c@31e0000";
+		target-path = "/i2c@3160000";
 
 		__overlay__ {
 			#address-cells = <1>;
