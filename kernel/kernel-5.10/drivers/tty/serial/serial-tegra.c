@@ -55,6 +55,8 @@
 #define TEGRA_UART_MIN_DMA			16
 #define TEGRA_UART_FIFO_SIZE			36
 
+#define TEGRA_UART_SET_RTS                      2
+
 /*
  * Tx fifo trigger level setting in tegra uart is in
  * reverse way then conventional uart.
@@ -200,16 +202,27 @@ static unsigned int tegra_uart_get_mctrl(struct uart_port *u)
 static void set_rts(struct tegra_uart_port *tup, bool active)
 {
 	unsigned long mcr;
-
-	mcr = tup->mcr_shadow;
-	if (active)
-		mcr |= TEGRA_UART_MCR_RTS_EN;
-	else
-		mcr &= ~TEGRA_UART_MCR_RTS_EN;
-	if (mcr != tup->mcr_shadow) {
-		tegra_uart_write(tup, mcr, UART_MCR);
-		tup->mcr_shadow = mcr;
-	}
+	if (tup->is_hw_flow_enabled){
+               mcr = tup->mcr_shadow;
+               if (active)
+                       mcr |= TEGRA_UART_MCR_RTS_EN;
+               else
+                       mcr &= ~TEGRA_UART_MCR_RTS_EN;
+               if (mcr != tup->mcr_shadow) {
+                       tegra_uart_write(tup, mcr, UART_MCR);
+                       tup->mcr_shadow = mcr;
+               }
+       } else {
+               mcr = tup->mcr_shadow;
+               if (active)
+                       mcr |= TEGRA_UART_SET_RTS;
+               else
+                       mcr &= ~TEGRA_UART_SET_RTS;
+               if (mcr != tup->mcr_shadow) {
+                       tegra_uart_write(tup, mcr, UART_MCR);
+                       tup->mcr_shadow = mcr;
+               }
+        }
 }
 
 static void set_dtr(struct tegra_uart_port *tup, bool active)
@@ -1227,6 +1240,7 @@ static int tegra_uart_hw_init(struct tegra_uart_port *tup)
 	tup->lcr_shadow = 0;
 	tup->ier_shadow = 0;
 	tup->current_baud = 0;
+	tup->rts_active = 0;
 
 	clk_prepare_enable(tup->uart_clk);
 
@@ -1519,7 +1533,7 @@ static void tegra_uart_set_termios(struct uart_port *u,
 	spin_lock_irqsave(&u->lock, flags);
 
 	/* Changing configuration, it is safe to stop any rx now */
-	if (tup->rts_active)
+	if (tup->rts_active && tup->is_hw_flow_enabled)
 		set_rts(tup, false);
 
 	/* Clear all interrupts as configuration is going to be changed */
