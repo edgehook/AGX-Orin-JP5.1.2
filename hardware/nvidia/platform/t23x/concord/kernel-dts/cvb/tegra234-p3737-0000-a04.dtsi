@@ -139,6 +139,16 @@
 			ncp81599-supply = <&p3737_vdd_5v_sys>;
 			status = "disabled";
 		};
+
+		pca953x_i2c1_20: pca953x_i2c1@20 {
+			compatible = "ti,tca9554";
+                        reg = <0x20>;
+                        gpio-controller;
+                        #gpio-cells = <2>;
+                        reg-names = "gpio";
+                        status = "okay";
+                        vcc-supply = <&p3737_vdd_1v8_sys>;
+		};
 	};
 
 	xusb_padctl: xusb_padctl@3520000 {

@@ -7,8 +7,8 @@ if [ -d ${script_dir}/output ]; then
 	mkdir -p ${script_dir}/output
 fi
 
-export CROSS_COMPILE_AARCH64_PATH="${script_dir}/toolchain"
-export CROSS_COMPILE_AARCH64="${script_dir}/toolchain/bin/aarch64-buildroot-linux-gnu-"
+export CROSS_COMPILE_AARCH64_PATH="/opt/toolchain"
+export CROSS_COMPILE_AARCH64="/opt/toolchain/bin/aarch64-buildroot-linux-gnu-"
 export UEFI_STMM_PATH="${script_dir}/Linux_for_Tegra/bootloader/standalonemm_optee_t234.bin"
 
 # generate .config file
