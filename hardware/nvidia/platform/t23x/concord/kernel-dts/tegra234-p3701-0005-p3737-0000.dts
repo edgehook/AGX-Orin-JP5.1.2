@@ -35,7 +35,7 @@
 
 	/* C7 */
 	pcie@141e0000 {
-		status = "okay";
+		status = "disabled";
 	};
 
 	serial@3100000 {

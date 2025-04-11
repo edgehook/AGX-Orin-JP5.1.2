@@ -22,6 +22,8 @@
 / {
 	gpio-keys {
 		compatible = "gpio-keys";
+		#address-cells = <1>;
+		#size-cells = <0>;
 		gpio-keys,name = "gpio-keys";
 		status = "okay";
 
@@ -42,6 +44,13 @@
 			label = "sleep";
 			gpios = <&tegra_main_gpio TEGRA234_MAIN_GPIO(G, 2) GPIO_ACTIVE_LOW>;
 			linux,code = <KEY_SLEEP>;
+		};
+
+		sw_reset {
+			label = "sw-reset";
+			gpios = <&tegra_main_gpio TEGRA234_MAIN_GPIO(L, 3) GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_RESTART>;
+			debounce-interval = <100>;
 		};
 	};
 
