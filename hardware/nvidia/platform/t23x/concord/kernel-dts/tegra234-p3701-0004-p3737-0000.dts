@@ -49,4 +49,8 @@
 	serial@3140000 {
                 status = "okay";
         };
+	
+	serial@c280000 {
+                status = "okay";
+        };
 };

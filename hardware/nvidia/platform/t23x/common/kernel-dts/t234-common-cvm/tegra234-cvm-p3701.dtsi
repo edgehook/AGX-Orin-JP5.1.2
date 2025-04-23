@@ -190,12 +190,12 @@
 		status = "okay";
 	};
 
-/*	combined-uart {
+	combined-uart {
 		compatible = "nvidia,tegra194-tcu";
 		console-port;
 		combined-uart;
 		status = "okay";
-	};*/
+	};
 
 	pwm@c340000 {
 		status = "disabled";

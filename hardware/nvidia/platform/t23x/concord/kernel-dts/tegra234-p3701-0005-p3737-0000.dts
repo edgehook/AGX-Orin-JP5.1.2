@@ -50,7 +50,7 @@
                 status = "okay";
         };
 
-	serial@c280000 {
+	/*serial@c280000 {
                 status = "okay";
-        };
+        };*/
 };
